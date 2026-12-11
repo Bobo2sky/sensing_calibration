@@ -303,18 +303,23 @@ def analyze_segment(bag: Dict[str, np.ndarray],
             # heading change seen by /fix (counterclockwise positive,
             # matching a positive gyro_z rotation about the up axis)
             rotation_deg = _wrap_deg(final["angle_deg"] - init["angle_deg"])
-            # gyro yaw over the matched interval: motion start -> midpoint
-            # of the final displacement window (its chord approximates the
-            # mean heading over the window, i.e. the heading at mid-time).
+            # gyro yaw over the matched interval: midpoint of the initial
+            # displacement window -> midpoint of the final displacement
+            # window.  Each /fix chord approximates the mean heading over
+            # its window (i.e. the heading at mid-window), so both ends are
+            # matched midpoint-to-midpoint; yaw accrued between the static
+            # end and the initial window midpoint is deliberately excluded
+            # from the comparison (it is not visible to the /fix chords).
+            t_mid_init = 0.5 * (init["t0"] + init["t1"])
             t_mid_final = 0.5 * (final["t0"] + final["t1"])
-            m = (ts >= t_motion0) & (ts <= t_mid_final)
+            m = (ts >= t_mid_init) & (ts <= t_mid_final)
             yaw_gyro_deg = math.degrees(integrate_yaw(gz[m], ts[m]))
             diff_deg = _wrap_deg(yaw_gyro_deg - rotation_deg)
             yaw_check = {
                 "init": init,
                 "final": final,
                 "rotation_deg": rotation_deg,
-                "t_check_start": t_motion0 - t0,
+                "t_check_start": t_mid_init - t0,
                 "t_check_end": t_mid_final - t0,
                 "yaw_gyro_deg": yaw_gyro_deg,
                 "diff_deg": diff_deg,
@@ -444,10 +449,14 @@ def build_report(seg: str, mcap: Path, res: Dict[str, object]) -> str:
         a(f"- **difference = {_fmt(yc['diff_deg'])}° "
           f"({'≤' if yc['pass'] else '>'} ±{YAW_TOL_DEG:.0f}°) → {verdict}**")
         a("")
-        a("Note: the final displacement window chord approximates the mean "
-          "heading over that window, so the gyro integral is evaluated up to "
-          "the window midpoint (the turn is still in progress at bag end, "
-          "hence the full-segment integral is larger).")
+        a("Note: each /fix chord approximates the mean heading over its "
+          "window (i.e. the heading at mid-window), so the gyro integral is "
+          "evaluated midpoint-to-midpoint — from the initial window midpoint "
+          "to the final window midpoint. Yaw accrued between the static end "
+          "and the initial window midpoint is excluded: it is not visible "
+          "to the /fix chords, and counting it would show up as a matching "
+          "artifact rather than sensor disagreement. The turn is still in "
+          "progress at bag end, hence the full-segment integral is larger.")
     else:
         a(f"## 4. Yaw consistency vs /fix displacement heading — **N/A**")
         a("")

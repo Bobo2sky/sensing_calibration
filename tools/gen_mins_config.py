@@ -350,7 +350,12 @@ def _init_config() -> dict:
     return {
         "init": {
             "window_time": 2.0,
-            "imu_thresh": 1.5,
+            # IMU-init needs a jerk: newest window's accel std above this
+            # threshold while the older window stays below it.  The G150 data
+            # ramps smoothly into a steady turn (measured peak 0.656), so the
+            # euroc_mav template value 1.5 never trips — use 0.5 instead
+            # (static-window std is ~0.02, still a clear static/dynamic gap).
+            "imu_thresh": 0.5,
             "imu_only_init": True,
             "use_gt": False,
             "cov_size": 1e-3,

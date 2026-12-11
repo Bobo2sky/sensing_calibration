@@ -1,0 +1,20 @@
+parent_frame: base_link
+child_frame: cam_left_rear
+transform:
+  translation:
+    x: -0.4563017777
+    y: 0.632368429906
+    z: 1.182256393385
+  rotation_quaternion:
+    x: -0.7277752489014365
+    y: 0.26399070866779145
+    z: -0.20861014509841433
+    w: 0.5976068106920702
+calibration_context:
+  purpose: vehicle_eol_calibration
+  vehicle_id: hg150-004
+  configuration_id: G150-C0-L0
+  result_hash: 8e141111e92d33fc50e5332b838e0ea476a430120262ab0920234530c7f03289
+  quality_rules: 20261204-at128-corner-rms
+  station_datum: room-01-floor-markers-20261204-v3
+  room_model_sha256: 695fd79d922990a6f2a6cc0868c41d8dbe99eae6497262c3ad23080abf9a7cb2

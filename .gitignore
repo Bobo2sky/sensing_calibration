@@ -1,0 +1,17 @@
+# vendored upstream repos (have their own git history; iKalibr port on its own branch)
+src/
+# recorded bags (~GBs each)
+data/
+# generated artifacts
+outputs/
+configs/
+# ROS2 colcon build
+build/
+install/
+log/
+# node
+node_modules/
+package-lock.json
+# python
+__pycache__/
+.pytest_cache/

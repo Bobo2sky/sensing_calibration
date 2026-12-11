@@ -1,0 +1,87 @@
+sensors:
+  cameras:
+  - frame_id: cam_left_front
+    camera_info_topic: /sensing/camera/left_front/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-H11140786
+    intrinsics: cam_left_front.intrinsics.yaml
+    extrinsics: cam_left_front.extrinsics.yaml
+  - frame_id: cam_front_wide
+    camera_info_topic: /sensing/camera/front_wide/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060818
+    intrinsics: cam_front_wide.intrinsics.yaml
+    extrinsics: cam_front_wide.extrinsics.yaml
+  - frame_id: cam_front_down
+    camera_info_topic: /sensing/camera/front_down/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060808
+    intrinsics: cam_front_down.intrinsics.yaml
+    extrinsics: cam_front_down.extrinsics.yaml
+  - frame_id: cam_right_front
+    camera_info_topic: /sensing/camera/right_front/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060804
+    intrinsics: cam_right_front.intrinsics.yaml
+    extrinsics: cam_right_front.extrinsics.yaml
+  - frame_id: cam_left_rear
+    camera_info_topic: /sensing/camera/left_rear/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060811
+    intrinsics: cam_left_rear.intrinsics.yaml
+    extrinsics: cam_left_rear.extrinsics.yaml
+  - frame_id: cam_rear
+    camera_info_topic: /sensing/camera/rear/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060813
+    intrinsics: cam_rear.intrinsics.yaml
+    extrinsics: cam_rear.extrinsics.yaml
+  - frame_id: cam_right_rear
+    camera_info_topic: /sensing/camera/right_rear/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H100F1A-I03060805
+    intrinsics: cam_right_rear.intrinsics.yaml
+    extrinsics: cam_right_rear.extrinsics.yaml
+  - frame_id: cam_front_narrow
+    camera_info_topic: /sensing/camera/front_narrow/camera_info
+    vendor: SENSING
+    model: SG3S-ISX031C-GMSL2F
+    serial: H60FA-I04100737
+    intrinsics: cam_front_narrow.intrinsics.yaml
+    extrinsics: cam_front_narrow.extrinsics.yaml
+  lidars:
+  - frame_id: lidar_front
+    topic: /sensing/lidar/front/pointcloud_raw
+    vendor: Hesai
+    model: AT128
+    extrinsics: lidar_front.extrinsics.yaml
+  - frame_id: lidar_left_front
+    topic: /sensing/lidar/left_front/pointcloud_raw
+    vendor: Livox
+    model: Livox Mid-360
+    extrinsics: lidar_left_front.extrinsics.yaml
+  - frame_id: lidar_left_rear
+    topic: /sensing/lidar/left_rear/pointcloud_raw
+    vendor: Livox
+    model: Livox Mid-360
+    extrinsics: lidar_left_rear.extrinsics.yaml
+  - frame_id: lidar_right_front
+    topic: /sensing/lidar/right_front/pointcloud_raw
+    vendor: Livox
+    model: Livox Mid-360
+    extrinsics: lidar_right_front.extrinsics.yaml
+  - frame_id: lidar_right_rear
+    topic: /sensing/lidar/right_rear/pointcloud_raw
+    vendor: Livox
+    model: Livox Mid-360
+    extrinsics: lidar_right_rear.extrinsics.yaml
+  - frame_id: base_link
+    topic: /sensing/lidar/surround/pointcloud
+    type: solid

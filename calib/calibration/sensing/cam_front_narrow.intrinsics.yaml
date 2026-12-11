@@ -1,0 +1,18 @@
+image_width: 1920
+image_height: 1536
+intrinsics:
+  fx: 1938.406839089
+  fy: 1938.0978546509
+  cx: 966.3532536316
+  cy: 760.6917687202
+distortion_model: rational_polynomial
+distortion_coefficients:
+- -3.4231434026
+- 2.8916667598
+- 0.0005426094
+- 4.76842e-05
+- 0.3801174472
+- -2.8740752805
+- 0.9531037853
+- 2.1838889249
+intrinsics_source: module_memory

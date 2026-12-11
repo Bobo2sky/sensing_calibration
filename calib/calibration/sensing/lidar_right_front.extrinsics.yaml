@@ -1,0 +1,20 @@
+parent_frame: base_link
+child_frame: lidar_right_front
+transform:
+  translation:
+    x: 2.009155935249
+    y: -0.724916292064
+    z: 1.143767360951
+  rotation_quaternion:
+    x: 0.9022687039134073
+    y: -0.40503094676187373
+    z: 0.12728390169517279
+    w: 0.0752324828305829
+calibration_context:
+  purpose: vehicle_eol_calibration
+  vehicle_id: hg150-004
+  configuration_id: G150-C0-L0
+  result_hash: 8e141111e92d33fc50e5332b838e0ea476a430120262ab0920234530c7f03289
+  quality_rules: 20261204-at128-corner-rms
+  station_datum: room-01-floor-markers-20261204-v3
+  room_model_sha256: 695fd79d922990a6f2a6cc0868c41d8dbe99eae6497262c3ad23080abf9a7cb2

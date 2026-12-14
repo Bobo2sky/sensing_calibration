@@ -1,6 +1,6 @@
 # IMU frame identity check — segment `00047`
 
-- **Bag**: `data/hg_data_00047_LAAAVEDJ5S1001711_20261210130456.mcap`
+- **Bag**: `/workspace/sensing_calibration/data/hg_data_00047_LAAAVEDJ5S1001711_20261210130456.mcap`
 - **IMU**: `/imu/data` — 2982 msgs, 30.00 s @ 99.4 Hz; units rad/s (gyro), m/s² (acc)
 - **GNSS**: `/fix` — 291 msgs, NavSatFix status = [0] (plain GNSS, not RTK)
 - **Reference gravity**: g = 9.79 m/s²

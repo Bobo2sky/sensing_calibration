@@ -1,0 +1,70 @@
+# SYNTHETIC fixture (plan Task 11): no real iKalibr solve output exists — the
+# Task 7 smoke on segment 00047 was blocked by the rotation-init excitation
+# gate, so ikalibr_param.yaml was never produced.  Layout and float grammar
+# follow the exact cereal YAML the solver's CalibParamManager::Save writes
+# (verified empirically by serializing a CalibParamManager through the ported
+# library): root "CalibParam", maps as lists of {key, value} items, SO3d as
+# qx/qy/qz/qw, Vector3d as r0c0/r1c0/r2c0.  Values are the EOL priors so the
+# parser's round-trip convention test is meaningful.
+CalibParam:
+  Header:
+    Software: iKalibr
+    Version: 2.0.0
+    Address: https://github.com/Unsigned-Long/iKalibr.git
+  EXTRI:
+    SO3_BiToBr:
+      - key: /imu/data
+        value:
+          qx: 0.0
+          qy: 0.0
+          qz: 0.0
+          qw: 1.0
+    POS_BiInBr:
+      - key: /imu/data
+        value:
+          r0c0: 0.0
+          r1c0: 0.0
+          r2c0: 0.0
+    SO3_RjToBr: []
+    POS_RjInBr: []
+    SO3_LkToBr:
+      - key: /sensing/lidar/front/pointcloud_raw
+        value:
+          qx: 0.006142669694940524
+          qy: 0.038384201456463554
+          qz: 0.014008926192824577
+          qw: 0.9991459706541844
+    POS_LkInBr:
+      - key: /sensing/lidar/front/pointcloud_raw
+        value:
+          r0c0: 1.815003424263
+          r1c0: 0.033877418034
+          r2c0: 1.284483423976
+    SO3_CmToBr:
+      - key: /sensing/camera/front_narrow/image_compressed
+        value:
+          qx: -0.4940988454288816
+          qy: 0.4940643801792058
+          qz: -0.5039296051700453
+          qw: 0.507761432384487
+      - key: /sensing/camera/front_wide/image_compressed
+        value:
+          qx: -0.49486558664674357
+          qy: 0.48978266733847126
+          qz: -0.5052308780966183
+          qw: 0.5098654231709647
+    POS_CmInBr:
+      - key: /sensing/camera/front_narrow/image_compressed
+        value:
+          r0c0: 1.956238657398
+          r1c0: -0.060508244841
+          r2c0: 1.096480622466
+      - key: /sensing/camera/front_wide/image_compressed
+        value:
+          r0c0: 1.954994462823
+          r1c0: 0.064922306674
+          r2c0: 1.094626353106
+    SO3_DnToBr: []
+    POS_DnInBr: []
+    SO3_EsToBr: []
+    POS_EsInBr: []

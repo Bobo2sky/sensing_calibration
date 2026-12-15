@@ -1,0 +1,70 @@
+Configor:
+  DataStream:
+    IMUTopics:
+      - key: "/imu/data"
+        value:
+          Type: "SENSOR_IMU"
+          Intrinsics: "/workspace/sensing_calibration/configs/00047/ikalibr/imu-intri.yaml"
+          AcceWeight: 17.68
+          GyroWeight: 57.66
+    RadarTopics: []
+    LiDARTopics:
+      - key: "/sensing/lidar/front/pointcloud_raw"
+        value:
+          Type: "PANDAR_XT_POINTS"
+          Weight: 60.0
+    RGBDTopics: []
+    EventTopics: []
+    CameraTopics:
+      - key: "/sensing/camera/front_wide/image_compressed"
+        value:
+          Type: "SENSOR_IMAGE_COMP_GS"
+          Intrinsics: "/workspace/sensing_calibration/configs/00047/ikalibr/front_wide-intri.yaml"
+          Weight: 50.0
+          TrackLengthMin: 5
+          # velocity-spline cameras need > 30 Hz; this bag's cameras run at
+          # 10 Hz, so LIN_POS_SPLINE (SfM-based) is the program's own
+          # prescribed fallback (deviation D1, Task 7 report).
+          ScaleSplineType: LIN_POS_SPLINE
+      - key: "/sensing/camera/front_narrow/image_compressed"
+        value:
+          Type: "SENSOR_IMAGE_COMP_GS"
+          Intrinsics: "/workspace/sensing_calibration/configs/00047/ikalibr/front_narrow-intri.yaml"
+          Weight: 50.0
+          TrackLengthMin: 5
+          # see front_wide note above
+          ScaleSplineType: LIN_POS_SPLINE
+    ReferIMU: "/imu/data"
+    BagPath: "/workspace/sensing_calibration/data/hg_data_00047_LAAAVEDJ5S1001711_20261210130456.mcap"
+    BeginTime: -1
+    Duration: -1
+    OutputPath: "/workspace/sensing_calibration/outputs/00047/ikalibr"
+  Prior:
+    GravityNorm: 9.79
+    SpatTempPrioriPath: ""
+    OptTemporalParams: false
+    TimeOffsetPadding: 0.10
+    ReadoutTimePadding: 0.01
+    MapDownSample: 0.05
+    KnotTimeDist:
+      SO3Spline: 0.05
+      ScaleSpline: 0.05
+    NDTLiDAROdometer:
+      Resolution: 1.0
+      KeyFrameDownSample: 0.1
+    LiDARDataAssociate:
+      MapDownSample: 0.05
+      PointToSurfelMax: 0.1
+      PlanarityMin: 0.6
+  Preference:
+    UseCudaInSolving: false
+    Outputs:
+      - NONE
+    OutputDataFormat: "YAML"
+    ThreadsToUse: -1
+    SplineScaleInViewer: 3.0
+    CoordSScaleInViewer: 0.3
+
+# timestamp_convention: exposure_start
+# (image header stamps carry the exposure-start convention observed in this
+# data; recorded here per plan Task 8, referenced by the compare report)

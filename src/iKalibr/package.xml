@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ikalibr</name>
+  <version>0.0.0</version>
+  <description>
+    The ikalibr package (ROS2 Humble port, branch 'g150/ros2-humble', see PORTING.md).
+    Unified Targetless Spatiotemporal Calibration Framework.
+  </description>
+  <maintainer email="csl@todo.todo">csl</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS2 core / read-layer dependencies (layer 1 of the port) -->
+  <depend>rclcpp</depend>
+  <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_storage_mcap</depend>
+  <depend>sensor_msgs</depend>
+  <depend>pcl_conversions</depend>
+  <!-- replaces the ROS1 'ros::package::getPath' lookups (package share directory) -->
+  <depend>ament_index_cpp</depend>
+  <!-- local interface package holding the Livox custom messages -->
+  <depend>ikalibr_msgs</depend>
+
+  <!-- ROS1-only dependencies removed by the ROS2 port: roscpp, rospy, rosbag,
+       std_msgs, geometry_msgs, cv_bridge, message_generation/message_runtime,
+       velodyne_msgs, velodyne_pointcloud (see PORTING.md). -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

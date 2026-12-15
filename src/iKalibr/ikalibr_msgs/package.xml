@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ikalibr_msgs</name>
+  <version>0.0.0</version>
+  <description>
+    ROS2 interface package of iKalibr. Holds the messages ported from the ROS1
+    'ikalibr' package (started with the Livox custom pointcloud pair) so that the
+    main 'ikalibr' package no longer needs catkin message generation.
+  </description>
+  <maintainer email="csl@todo.todo">csl</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>std_msgs</depend>
+
+  <build_depend>rosidl_default_generators</build_depend>
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,69 @@
+/*
+ * MINS: Efficient and Robust Multisensor-aided Inertial Navigation System
+ * Copyright (C) 2019-2026 Woosik Lee
+ * Copyright (C) 2019-2026 Guoquan Huang
+ * Copyright (C) 2019-2026 MINS Contributors
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#ifndef MINS_LIDARTYPES_H
+#define MINS_LIDARTYPES_H
+
+#include <Eigen/Eigen>
+#include <memory>
+
+using namespace Eigen;
+#include "update/lidar/PointCloud.h"
+typedef std::shared_ptr<mins::PointCloud<mins::PointXYZI>> POINTCLOUD_XYZI_PTR;
+template <class pointT> class KD_TREE;
+
+namespace mins {
+struct LiDARData {
+  LiDARData(double time, double ref_time, int id, std::shared_ptr<mins::PointCloud<mins::PointXYZ>> pointcloud, double max_range, double min_range);
+
+  LiDARData();
+
+  /// Timestamp of the reading
+  double time;
+
+  /// ID of the LiDAR
+  int id;
+
+  /// Boolean for icp success
+  bool icp_success;
+
+  /// Transformation from LiDAR to Map
+  Eigen::Matrix4f T_LtoM;
+
+  /// Down sampled (if applied) pointcloud. Note that we use intensity as timestamp of the point
+  POINTCLOUD_XYZI_PTR pointcloud;
+
+  /// Down sampled (if applied) pointcloud. Note that we use intensity as timestamp of the point
+  POINTCLOUD_XYZI_PTR pointcloud_in_map;
+
+  /// Original pointcloud. Note that we use intensity as timestamp of the point
+  POINTCLOUD_XYZI_PTR pointcloud_original;
+
+  /// Return position of the point corresponding to the given ID
+  Eigen::Vector3d p(int p_id);
+  Eigen::Vector3d pfinM(int p_id);
+
+  /// Size of the pointcloud (possibly down sampled)
+  int size();
+};
+
+struct iKDDATA {
+  iKDDATA(int id);
+  // ikd tree
+  std::shared_ptr<KD_TREE<mins::PointXYZI>> tree;
+  // time this tree (map) is anchored at
+  double time;
+  // ID of corresponding LiDAR
+  int id;
+  // last time this map is updated
+  double last_up_time;
+};
+} // namespace mins
+
+#endif // MINS_LIDARTYPES_H

@@ -1,0 +1,15 @@
+%YAML:1.0
+# subscribe mode: data comes from live topics (ros2 bag play); path_bag is unused
+sys:
+  verbosity: 1
+  save_timing: false
+  path_timing: "MINS_DIR/../../../../outputs/00047/mins/timing.time"
+  save_state: false
+  path_state: "MINS_DIR/../../../../outputs/00047/mins/state/"
+  save_trajectory: false
+  path_trajectory: "MINS_DIR/../../../../outputs/00047/mins/trajectory.txt"
+  save_prints: false
+  exp_id: 0
+  path_bag: "/workspace/sensing_calibration/data/hg_data_00047_LAAAVEDJ5S1001711_20261210130456.mcap"
+  bag_start: 0
+  bag_durr: -1

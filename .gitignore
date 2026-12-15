@@ -1,10 +1,10 @@
 # vendored upstream repos (have their own git history; iKalibr port on its own branch)
-src/
+# src/
 # recorded bags (~GBs each)
 data/
 # generated artifacts
 outputs/
-configs/
+# configs/
 # ROS2 colcon build
 build/
 install/

@@ -1,0 +1,9 @@
+%YAML:1.0
+# noise from the segment static window (plan Global Constraints);
+# bias terms are euroc_mav template values
+imu:
+  accel_noise: 0.02
+  accel_bias: 0.003
+  gyro_noise: 0.0017
+  gyro_bias: 1.9393e-05
+  topic: "/imu/data"

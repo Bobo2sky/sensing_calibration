@@ -1,0 +1,58 @@
+/*
+ * MINS: Efficient and Robust Multisensor-aided Inertial Navigation System
+ * Copyright (C) 2019-2026 Woosik Lee
+ * Copyright (C) 2019-2026 Guoquan Huang
+ * Copyright (C) 2019-2026 MINS Contributors
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#ifndef MINS_LIDARHELPER_H
+#define MINS_LIDARHELPER_H
+#include <memory>
+#include <Eigen/Eigen>
+
+using namespace std;
+using namespace Eigen;
+
+#include "update/lidar/PointCloud.h"
+typedef std::shared_ptr<mins::PointCloud<mins::PointXYZI>> POINTCLOUD_XYZI_PTR;
+template <class pointT> class KD_TREE;
+namespace mins {
+class State;
+struct iKDDATA;
+struct LiDARData;
+struct OptionsLidar;
+class LidarHelper {
+
+public:
+  /// Remove motion blue using CPI
+  static bool remove_motion_blur(shared_ptr<State> state, shared_ptr<LiDARData> lidar_inL, shared_ptr<OptionsLidar> op);
+
+  /// Downsample LiDAR pointcloud
+  static void downsample(shared_ptr<LiDARData> lidar, double downsample_size);
+  static void downsample(POINTCLOUD_XYZI_PTR lidar, double downsample_size);
+
+  /// Initialize Map given LiDAR pointcloud in local LiDAR frame lidar_inL
+  static void init_map_local(const shared_ptr<LiDARData> &lidar_inL, shared_ptr<iKDDATA> ikd, shared_ptr<OptionsLidar> op, bool prop = false);
+
+  /// Transform lidar pointcloud to the map frame
+  static bool transform_to_map(shared_ptr<State> state, shared_ptr<LiDARData> lidar, shared_ptr<iKDDATA> ikd);
+
+  /// Register a new lidar scan to the map
+  static void register_scan(shared_ptr<State> state, shared_ptr<LiDARData> lidar, shared_ptr<iKDDATA> ikd);
+
+  /// propagate the map to the newest clone time
+  static void propagate_map_to_newest_clone(shared_ptr<State> state, shared_ptr<iKDDATA> ikd, shared_ptr<OptionsLidar> op, double FT);
+
+  /// Get neighbors with checks
+  static bool get_neighbors(Vector3d pfinM, POINTCLOUD_XYZI_PTR neighbors, shared_ptr<KD_TREE<mins::PointXYZI>> tree, shared_ptr<OptionsLidar> op);
+
+  /// compute the plane information with given pointcloud
+  static bool compute_plane(Vector4d &plane_abcd, POINTCLOUD_XYZI_PTR pointcloud, shared_ptr<OptionsLidar> op);
+
+  /// format convert
+};
+} // namespace mins
+
+#endif // MINS_LIDARHELPER_H

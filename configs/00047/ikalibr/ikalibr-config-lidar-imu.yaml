@@ -1,0 +1,50 @@
+Configor:
+  DataStream:
+    IMUTopics:
+      - key: "/imu/data"
+        value:
+          Type: "SENSOR_IMU"
+          Intrinsics: "/workspace/sensing_calibration/configs/00047/ikalibr/imu-intri.yaml"
+          AcceWeight: 17.68
+          GyroWeight: 57.66
+    RadarTopics: []
+    LiDARTopics:
+      - key: "/sensing/lidar/front/pointcloud_raw"
+        value:
+          Type: "PANDAR_XT_POINTS"
+          Weight: 60.0
+    RGBDTopics: []
+    EventTopics: []
+    CameraTopics: []
+    ReferIMU: "/imu/data"
+    BagPath: "/workspace/sensing_calibration/data/hg_data_00047_LAAAVEDJ5S1001711_20261210130456.mcap"
+    # plan-sanctioned NDT fallback: dynamic segment (static prefix 0-7s removed)
+    BeginTime: 18.0
+    Duration: -1
+    OutputPath: "/workspace/sensing_calibration/outputs/00047/ikalibr_lidar_imu"
+  Prior:
+    GravityNorm: 9.79
+    SpatTempPrioriPath: ""
+    OptTemporalParams: false
+    TimeOffsetPadding: 0.10
+    ReadoutTimePadding: 0.01
+    MapDownSample: 0.05
+    KnotTimeDist:
+      SO3Spline: 0.05
+      ScaleSpline: 0.05
+    NDTLiDAROdometer:
+      # plan-sanctioned NDT fallback (Resolution 1.0 failed on this segment)
+      Resolution: 0.5
+      KeyFrameDownSample: 0.1
+    LiDARDataAssociate:
+      MapDownSample: 0.05
+      PointToSurfelMax: 0.1
+      PlanarityMin: 0.6
+  Preference:
+    UseCudaInSolving: false
+    Outputs:
+      - NONE
+    OutputDataFormat: "YAML"
+    ThreadsToUse: -1
+    SplineScaleInViewer: 3.0
+    CoordSScaleInViewer: 0.3

@@ -1,0 +1,8 @@
+%YAML:1.0
+# imu-only initialization (no GNSS in V1)
+init:
+  window_time: 2.0
+  imu_thresh: 0.5
+  imu_only_init: true
+  use_gt: false
+  cov_size: 0.001

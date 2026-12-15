@@ -76,7 +76,9 @@ rm -rf "$MINSD/ext_topics"          # script's own regenerable artifact (see hea
 ros2 run mins subscribe "configs/$SEG/mins/config.yaml" \
     > "$MINSD/subscribe.log" 2>&1 &
 SUB_PID=$!
-trap 'kill -INT "$SUB_PID" 2>/dev/null || true' ERR
+# on a mid-stage failure, take down BOTH background processes (an orphaned
+# recorder keeps the bag dir open and blocks the next run's ext_topics cleanup)
+trap 'kill -INT "${REC_PID:-}" "${SUB_PID:-}" 2>/dev/null || true; pkill -INT -P "${SUB_PID:-}" 2>/dev/null || true' ERR
 
 ros2 bag record -o "$MINSD/ext_topics" /tf /mins/imu/pose /mins/imu/odom \
     > "$MINSD/record.log" 2>&1 &
